@@ -1,0 +1,54 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtualenvs
+.venv/
+fcm-direct/.venv/
+
+# Secrets and per-machine config
+.env
+.env.*
+!.env.example
+.mygate_auth.json
+.mygate_auth.json.bak.*
+.mygate_session.json
+**/.mygate_session.json
+*.pem
+*.key
+
+# Runtime data (may contain visitor PII)
+data/audit.jsonl
+data/autoapprove.json
+data/autoapprove.off
+data/autoapprove_audit.jsonl
+data/events.jsonl
+data/fcm_push_hits.jsonl
+data/fcm_listener_heartbeat.txt
+data/fcm_verdict_state.json
+data/fcm_persistent_ids.txt
+data/poison_dumps/
+data/watchdog/
+data/photos/
+data/*.bak.*
+data/*.jsonl
+
+# Logs
+logs/
+*.log
+*.pid
+
+# Serverless FCM credentials and device tokens
+fcm-direct/.fcm_credentials.json
+fcm-direct/.mg_firebase_creds.txt
+fcm-direct/.fcm_token.txt
+fcm-direct/.synth_deviceid.txt
+fcm-direct/.mygate_serverless_deviceid.txt
+fcm-direct/*.jsonl
+fcm-direct/*.bak.*
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+[Unit]
+Description=MyGate Bridge - list pending, apply allowlist, approve
+After=network-online.target
+Wants=network-online.target
+# Optional: add "OnFailure=mygate-bridge-failure-alert.service" here if you
+# ship your own failure-alert unit. No failure-alert unit is bundled so the
+# base install never depends on a notifier binary.
+
+[Service]
+Type=simple
+WorkingDirectory=%h/mygate-autoapprove
+EnvironmentFile=%h/mygate-autoapprove/.env
+ExecStartPre=/bin/mkdir -p %h/mygate-autoapprove/logs %h/mygate-autoapprove/data
+ExecStart=%h/mygate-autoapprove/.venv/bin/python -m uvicorn bridge.app:app --host 127.0.0.1 --port 8723
+Restart=always
+RestartSec=3
+StandardOutput=append:%h/mygate-autoapprove/logs/bridge.log
+StandardError=append:%h/mygate-autoapprove/logs/bridge.log
+
+[Install]
+WantedBy=default.target

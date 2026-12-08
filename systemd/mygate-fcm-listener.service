@@ -1,0 +1,18 @@
+[Unit]
+Description=MyGate FCM listener - receives gate approval pushes directly (no Android)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/mygate-autoapprove
+EnvironmentFile=%h/mygate-autoapprove/.env
+ExecStartPre=/bin/mkdir -p %h/mygate-autoapprove/logs %h/mygate-autoapprove/data
+ExecStart=%h/mygate-autoapprove/.venv/bin/python -u %h/mygate-autoapprove/fcm-direct/fcm_listener.py
+Restart=always
+RestartSec=10
+StandardOutput=append:%h/mygate-autoapprove/logs/fcm-listener.log
+StandardError=append:%h/mygate-autoapprove/logs/fcm-listener.log
+
+[Install]
+WantedBy=default.target

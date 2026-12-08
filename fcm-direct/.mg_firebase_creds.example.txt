@@ -1,0 +1,22 @@
+# MyGate Firebase config, extracted from your own MyGate APK.
+# Copy this file to fcm-direct/.mg_firebase_creds.txt and replace every
+# placeholder. Never commit the real file.
+#
+# Format: 4 lines, each containing a (string8) value, in this EXACT order
+# (order is load-bearing, see fcm_listener.parse_creds):
+#   1. sender_id   (FCM sender id, decimal digits)
+#   2. api_key     (Google API key, starts with AIza)
+#   3. app_id      (Firebase app id, 1:<sender>:android:<hex>)
+#   4. project_id  (Firebase project id, usually "user-..." style)
+#
+# Extract with apktool/jadx on your own APK and grep for
+# gcm_defaultSenderId, google_api_key, google_app_id. Verify project_id
+# in google-services.json. These values are public APK constants but
+# vary per app version, so always verify against your own APK.
+# The file also supplies the app package (com.mygate.user) and the APK
+# signing-cert SHA-1 via keytool -printcert; the listener defaults
+# assume the current public build, verify yours.
+sender_id: "<string8>" "000000000000"
+google_api_key: "<string8>" "REPLACE_WITH_GOOGLE_API_KEY"
+google_app_id: "<string8>" "1:000000000000:android:0000000000000000000000"
+project_id: "<string8>" "REPLACE_WITH_PROJECT_ID_FROM_GOOGLE_SERVICES_JSON"

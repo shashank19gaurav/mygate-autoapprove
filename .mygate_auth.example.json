@@ -1,0 +1,15 @@
+{
+  "host": "https://app.mygate.in",
+  "user_id": "REPLACE_WITH_YOUR_USER_ID",
+  "deviceid": "REPLACE_WITH_YOUR_DEVICEID",
+  "access_key": "REPLACE_WITH_YOUR_ACCESS_KEY",
+  "active_flatid": "REPLACE_WITH_YOUR_ACTIVE_FLATID",
+  "active_flatname": "A-101",
+  "societyid": "REPLACE_WITH_YOUR_SOCIETYID",
+  "societyname": "REPLACE_WITH_YOUR_SOCIETYNAME",
+  "blockname": "Block A",
+  "app_version": "7.25.3",
+  "app_client": "N",
+  "user_agent": "okhttp/4.12.0",
+  "note": "Copy to .mygate_auth.json and fill with your own MyGate auth profile. Never commit the real file. active_flatname/blockname are display-only. No gcmid here: the synthetic FCM token lives in fcm-direct/.fcm_token.txt."
+}

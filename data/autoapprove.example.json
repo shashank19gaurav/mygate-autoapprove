@@ -1,0 +1,13 @@
+{
+  "_comment": "Provider allowlist for auto-approve. Copy to autoapprove.json (gitignored) and customize with your own delivery providers. bridge/policy.py reads this; only listed providers get auto-approved. Fails CLOSED if disabled, missing, or corrupt. Hot-reloads on file change.",
+  "mode": "permissive",
+  "enabled": true,
+  "partners": [
+    "swiggy",
+    "zepto",
+    "blinkit",
+    "amazon",
+    "flipkart",
+    "urban company"
+  ]
+}

@@ -1,0 +1,17 @@
+[project]
+name = "mygate-autoapprove"
+version = "1.0.0"
+description = "MyGate gate auto-approval bridge with FCM listener."
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["bridge/tests", "tests"]
+pythonpath = ["."]
+
+[tool.setuptools]
+packages = ["bridge"]

@@ -1,0 +1,21 @@
+[Unit]
+Description=MyGate watchdog - keeps the bridge and FCM listener chain alive
+After=network-online.target mygate-bridge.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/mygate-autoapprove
+EnvironmentFile=%h/mygate-autoapprove/.env
+ExecStartPre=/bin/mkdir -p %h/mygate-autoapprove/logs %h/mygate-autoapprove/data
+ExecStart=%h/mygate-autoapprove/.venv/bin/python %h/mygate-autoapprove/scripts/watchdog.py --tick 60
+Restart=always
+RestartSec=10
+# KillMode=process: systemd signals only the main python pid; its SIGTERM
+# handler kills any in-flight notifier process group itself.
+KillMode=process
+StandardOutput=append:%h/mygate-autoapprove/logs/watchdog.log
+StandardError=append:%h/mygate-autoapprove/logs/watchdog.log
+
+[Install]
+WantedBy=default.target
